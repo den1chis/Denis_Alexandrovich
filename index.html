@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Денис Александрович — Преподаватель программирования для детей</title>
+    <meta name="description" content="Обучаю детей программированию через игры и творчество. Python, Roblox Studio, Blender. Караганда, Казахстан.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #FFF8F0;
+            --bg-secondary: #FFFFFF;
+            --text-primary: #2C3E50;
+            --text-secondary: #5A6C7D;
+            --accent-blue: #4A90E2;
+            --accent-orange: #FF8C42;
+            --accent-purple: #8B7FD6;
+            --accent-green: #5FB57D;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --shadow-hover: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #FFF8F0 0%, #FFE8D6 50%, #E8F4F8 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 15s ease infinite;
+            padding: 80px 0 60px;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .floating-icons {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            max-width: 100%;
+        }
+
+        .floating-icon {
+            position: absolute;
+            opacity: 0.2;  /* Увеличил с 0.08 до 0.15 */
+            animation: float 25s infinite ease-in-out;
+            filter: blur(0px);  /* Убрал blur */
+            width: 40px;  /* Задайте размер */
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .floating-icon:nth-child(1) {
+            top: 15%;
+            left: 8%;
+            animation-delay: 0s;
+            animation-duration: 22s;
+        }
+
+        .floating-icon:nth-child(2) {
+            top: 65%;
+            left: 12%;
+            animation-delay: 3s;
+            animation-duration: 28s;
+        }
+
+        .floating-icon:nth-child(3) {
+            top: 25%;
+            right: 18%;
+            animation-delay: 6s;
+            animation-duration: 24s;
+        }
+
+        .floating-icon:nth-child(4) {
+            top: 75%;
+            right: 8%;
+            animation-delay: 2s;
+            animation-duration: 30s;
+        }
+
+        .floating-icon:nth-child(5) {
+            top: 10%;
+            left: 45%;
+            animation-delay: 4s;
+            animation-duration: 26s;
+        }
+
+        .floating-icon:nth-child(6) {
+            top: 82%;
+            left: 35%;
+            animation-delay: 7s;
+            animation-duration: 29s;
+        }
+
+        .floating-icon:nth-child(7) {
+            top: 40%;
+            right: 25%;
+            animation-delay: 1s;
+            animation-duration: 27s;
+        }
+
+        .floating-icon:nth-child(8) {
+            top: 55%;
+            left: 22%;
+            animation-delay: 5s;
+            animation-duration: 25s;
+        }
+
+        .floating-icon:nth-child(9) {
+            top: 20%;
+            right: 35%;
+            animation-delay: 8s;
+            animation-duration: 23s;
+        }
+
+        .floating-icon:nth-child(10) {
+            top: 70%;
+            right: 15%;
+            animation-delay: 3.5s;
+            animation-duration: 31s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+            25% {
+                transform: translate(-30px, -40px) rotate(90deg) scale(1.05);
+            }
+            50% {
+                transform: translate(20px, -25px) rotate(180deg) scale(0.95);
+            }
+            75% {
+                transform: translate(-15px, -50px) rotate(270deg) scale(1.02);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-text {
+            animation: slideInLeft 0.8s ease-out;
+            width: 100%;
+        }
+
+        /* Мобильная обёртка для текста и фото */
+        .hero-mobile-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .hero-text-content {
+            flex: 1;
+            
+        }
+
+        .hero-name {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 7vw, 3.5rem);
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-weight: 400;
+            color: #ffffff;
+        }
+
+        .code-window {
+            background: #2d2d2d;
+            border-radius: 8px;
+            overflow: hidden;
+            max-width: 600px;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .window-header {
+            background: #1e1e1e;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot.red { background: #ff5f56; }
+        .dot.yellow { background: #ffbd2e; }
+        .dot.green { background: #27c93f; }
+
+        .window-title {
+            color: #888;
+            font-size: 0.85rem;
+            margin-left: auto;
+        }
+
+        .window-body {
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            color: #ffffff;
+            font-size: 1rem;
+        }
+
+        .prompt {
+            color: #6897bb;
+            margin-right: 8px;
+        }
+
+        .cursor {
+            animation: blink 0.7s infinite;
+            color: #ffffff;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .cta-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .result-badge {
+            display: inline-block;
+            background: var(--bg-secondary);
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: var(--accent-blue);
+            box-shadow: 0 5px 20px var(--shadow);
+            animation: pulse 2s infinite;
+            max-width: 100%;
+            text-align: center;
+        }
+
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-orange), #FF6B35);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 25px rgba(255, 140, 66, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 140, 66, 0.6);
+        }
+
+        .hero-image {
+            position: relative;
+            animation: slideInRight 0.8s ease-out;
+            display: none; /* Скрываем на мобилке */
+        }
+
+        .hero-photo {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            object-fit: cover;
+            transform: scale(1.2);
+        }
+
+        .photo-placeholder {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            margin: 0 auto;
+            background: radial-gradient(circle, #ffffff 0%, #d4f069 30%, #2ad2e1 70%, #1a6d7a 100%) padding-box,
+                        linear-gradient(135deg, var(--accent-blue), var(--accent-purple), var(--accent-orange)) border-box;
+            border: 5px solid transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 20px;
+            opacity: 0.95;
+            overflow: hidden;
+            box-shadow: 0 10px 40px var(--shadow-hover);
+        }
+
+        /* Мобильная обертка для фото */
+        .hero-photo-wrapper-mobile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-name-mobile {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-align: center;
+            margin: 0;
+            line-height: 1.2;
+            display: block;
+        }
+
+        /* Мобильное фото - кругляш */
+        .hero-photo-mobile {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: 0 5px 20px var(--shadow);
+            display: block;
+        }
+
+        .mobile-photo-circle {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: 0 5px 20px var(--shadow);
+            border: 4px solid transparent;
+            background: radial-gradient(circle, #ffffff 0%, #d4f069 30%, #2ad2e1 70%, #1a6d7a 100%) padding-box,
+            linear-gradient(135deg, var(--accent-blue), var(--accent-purple), var(--accent-orange)) border-box;
+        }
+
+        .mobile-photo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transform: scale(1.4);
+        }
+        .photo-placeholder-mobile {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            flex-shrink: 0;
+            box-shadow: 0 5px 20px var(--shadow);
+        
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 20px;
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.15));
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 85% 100%, 0 100%);
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* SECTION STYLES */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        /* ABOUT SECTION */
+        .about {
+            background: var(--bg-secondary);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-card {
+            background: var(--bg-primary);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .about-card h3 {
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .about-card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* HOW IT WORKS */
+        .how-it-works {
+            background: var(--bg-primary);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .step-card {
+            background: var(--bg-secondary);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px var(--shadow);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 30px var(--shadow-hover);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .step-card h3 {
+            margin: 20px 0 15px 0;
+            font-size: 1.4rem;
+            color: var(--text-primary);
+        }
+
+        .step-card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* SUBJECTS */
+        /* SUBJECTS */
+        .subjects {
+            background: var(--bg-secondary);
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .subject-card {
+            background: linear-gradient(135deg, var(--bg-primary), #FFF);
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 5px 25px var(--shadow);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            min-height: 350px;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px var(--shadow-hover);
+            border-color: var(--accent-blue);
+        }
+
+        .subject-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .subject-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .subject-card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .details-button {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 15px rgba(74, 144, 226, 0.3);
+            margin-top: auto;
+        }
+
+        .details-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(74, 144, 226, 0.5);
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.7);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            position: relative;
+            background: var(--bg-secondary);
+            margin: 5% auto;
+            padding: 60px 40px 40px 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+            animation: slideDown 0.3s;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        
+
+        .close {
+            position: sticky;
+            top: 0px;
+            right: 0px;
+            float: right;
+            color: var(--text-secondary);
+            font-size: 2.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+            z-index: 1001;
+            background: transparent;
+            border: none;
+            padding: 5px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: -50px;
+            margin-right: -20px;
+        }
+
+        .close:hover {
+            color: var(--accent-orange);
+            transform: scale(1.1);
+        }
+
+        .modal-content h2 {
+            margin-bottom: 30px;
+            color: var(--text-primary);
+        }
+
+        .course-description {
+            margin-top: 20px;
+        }
+
+        .course-description p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .course-description h4 {
+            color: var(--accent-blue);
+            margin: 25px 0 15px 0;
+            font-size: 1.3rem;
+        }
+
+        .course-description ul {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 25px;
+        }
+
+        .course-description li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .course-description li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .program-stage {
+            background: var(--bg-primary);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .program-stage h4 {
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .program-stage ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .program-stage li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .program-stage li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+
+        .program-stage li strong {
+            color: var(--accent-orange);
+        }
+
+        .age-recommendation {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 767px) {
+            .modal-content {
+                margin: 10% auto;
+                padding: 25px;
+                width: 95%;
+            }
+
+            .program-stage {
+                padding: 20px;
+            }
+        }
+
+        /* MESSAGE TO PARENTS */
+        .message-to-parents {
+            background: linear-gradient(135deg, #E8F4F8, #FFF8F0);
+            padding: 80px 0;
+        }
+
+        .message-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            background: var(--bg-secondary);
+            padding: 50px 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px var(--shadow);
+            position: relative;
+        }
+
+        .message-content::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 6rem;
+            color: var(--accent-blue);
+            opacity: 0.2;
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .message-content p {
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            line-height: 1.8;
+            color: var(--text-primary);
+            font-weight: 400;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CONTACT */
+        .contact {
+            background: var(--bg-primary);
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .contact-item {
+            background: var(--bg-secondary);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px var(--shadow-hover);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            border-radius: 15px;
+            flex-shrink: 0;
+        }
+
+        .contact-text {
+            text-align: left;
+        }
+
+        .contact-text h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .contact-text a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--text-primary);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* RESPONSIVE */
+        @media (min-width: 768px) {
+            .hero-content {
+                flex-direction: column;
+                gap: 30px;
+                align-items: center;
+            }
+
+            .hero-text {
+                width: 100%;
+                max-width: 800px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;  /* ДОБАВЬТЕ */
+            }
+
+            .hero-subtitle {
+                text-align: center;
+                max-width: 600px;  /* ДОБАВЬТЕ */
+            }
+
+            .result-badge {
+                text-align: center;
+                margin-left: auto;  /* ДОБАВЬТЕ */
+                margin-right: auto;  /* ДОБАВЬТЕ */
+            }
+
+            .cta-button {
+                display: inline-block;
+                text-align: center;
+            }
+
+            .hero-mobile-wrapper {
+                display: flex !important;
+                flex-direction: row;
+                align-items: center;
+                justify-content: center;
+                gap: 40px;
+            }
+
+            .hero-text-content {
+                text-align: left;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+                text-align: left;
+            }
+
+            .mobile-photo-circle {
+                width: 200px;
+                height: 200px;
+            }
+
+            .hero-photo-wrapper-mobile {
+                display: flex !important;
+            }
+
+            .hero-name-mobile {
+                display: block !important;
+                font-size: 1.2rem;
+            }
+
+            .hero-image {
+                display: none !important;
+            }
+
+            .hero-subtitle,
+            .result-badge,
+            .cta-button {
+                text-align: center;
+            }
+
+            .about-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .subjects-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 767px) {
+            section {
+                padding: 60px 0;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 60px 0 40px;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero-mobile-wrapper {
+                display: flex !important;
+                align-items: center;
+                gap: 25px;
+                margin-bottom: 20px;
+            }
+
+            .hero-text-content {
+                flex: 0 1 auto;
+                width: auto;
+            }
+
+            .hero-text {
+                text-align: center;
+            }
+
+            .hero-mobile-wrapper {
+                text-align: left;
+            }
+
+            .hero-image {
+                display: none !important;
+            }
+
+            .hero-image .hero-name {
+                display: none;
+            }
+
+            .hero-photo-wrapper-mobile {
+                display: flex !important;
+            }
+
+            .photo-placeholder-mobile {
+                display: flex !important;
+            }
+
+            .hero-name-mobile {
+                display: block !important;
+            }
+
+            .hero-title {
+                font-size: 1.4rem;
+                line-height: 1.3;
+            }
+
+            .hero-subtitle {
+                max-width: 280px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 40px;
+            }
+
+            .message-content {
+                padding: 40px 25px;
+            }
+
+            .message-content::before {
+                font-size: 4rem;
+                top: 10px;
+                left: 15px;
+            }
+
+
+
+            .result-badge {
+                font-size: 0.95rem;
+                padding: 12px 20px;
+                max-width: 280px;
+                word-wrap: break-word;
+                line-height: 1.5;
+            }
+
+            .cta-button {
+                font-size: 1rem;
+                padding: 15px 30px;
+                display: inline-block;
+                text-align: center;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="floating-icons">
+            <img src="python.png" alt="" class="floating-icon">
+            <img src="roblox.png" alt="" class="floating-icon">
+            <img src="blender.png" alt="" class="floating-icon">
+            <img src="gamecontrol.png" alt="" class="floating-icon">
+
+            <img src="code.png" alt="" class="floating-icon">
+            <img src="monitor.png" alt="" class="floating-icon">
+            <img src="mouse.png" alt="" class="floating-icon">
+            <img src="idea.png" alt="" class="floating-icon">
+
+        </div>
+
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-mobile-wrapper">
+                        <div class="hero-text-content">
+                            <h2 class="hero-title">Обучаю детей программированию через создание игр и творчество</h2><!--Обучаю детей программированию через создание игр, проектов и творчества-->
+                        </div>
+                        <div class="hero-photo-wrapper-mobile">
+                            <div class="mobile-photo-circle">
+                                <img src="photo_me1-removebg-preview.png" alt="Денис Александрович">
+                            </div>
+                            <p class="hero-name-mobile">Денис Александрович</p>
+                        </div>
+                    </div>
+                    
+                    <div class="code-window">
+                        <div class="window-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="window-title">lesson.py</span>
+                        </div>
+                        <div class="window-body">
+                            <span class="prompt">></span>
+                            <span id="typing-text" class="hero-subtitle"></span>
+                            <span class="cursor">|</span>
+                        </div>
+                    </div>
+                    <div class="cta-wrapper">
+                        <div class="result-badge">
+                            🎮 Первый проект ребенка уже через 10 уроков
+                        </div>
+                        
+                        <a href="https://t.me/yourusername" class="cta-button">Бесплатная консультация</a>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    <div class="photo-placeholder">
+                        <img src="photo_me1-removebg-preview.png" >
+                    </div>
+                    <h1 class="hero-name">Денис Александрович</h1>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about">
+        <div class="container">
+            <h2 class="section-title">Обо мне</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>🎓 Образование</h3>
+                    <p>IT-специалист с высшим образованием в области информационных систем. Регулярные курсы и обучение новым технологиям. Практикующий преподаватель программирования для детей. </p>
+                </div>
+
+                <div class="about-card">
+                    <h3>💼 Опыт работы</h3>
+                    <p>Преподаватель и методист курсов в международной IT-школе FunCode. Специализируюсь на индивидуальных занятиях, где могу адаптировать программу под интересы и темп каждого ребёнка.</p>
+                </div>
+
+                <div class="about-card">
+                    <h3>🎯 Мой подход</h3>
+                    <p>Учу программированию через создание реальных проектов: игр, приложений, 3D-моделей. Выстраиваю программу обучения вокруг интересов ребёнка — никакой скучной зубрёжки, только практика и творчество.</p>
+                </div>
+
+                <div class="about-card">
+                    <h3>📍 Формат работы</h3>
+                    <p><strong>Онлайн:</strong> по всему Казахстану<br>
+                        <strong>Офлайн:</strong> Караганда (с возможностью выезда на дом)<br>
+                        Индивидуальные занятия в удобное время.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">Как проходят занятия</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Знакомство</h3>
+                    <p>Изучаю интересы ребёнка: игры, творчество, конструирование. Понимаю, что его действительно увлекает и мотивирует.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Индивидуальный план</h3>
+                    <p>Составляю программу обучения под его возраст, темп и цели. Кто-то хочет создать свою игру, кто-то — научиться моделировать персонажей.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Практика и творчество</h3>
+                    <p>Создаём реальные проекты с первых занятий. Каждый урок — это небольшой шаг к большому и понятному результату.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Видимый результат</h3>
+                    <p>Ребёнок самостоятельно создаёт игру, программу или 3D-модель, которой может поделиться с друзьями и семьёй. Это его собственный результат и повод для гордости.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SUBJECTS -->
+    <section class="subjects">
+        <div class="container">
+            <h2 class="section-title">Что преподаю</h2>
+            <div class="subjects-grid">
+                <div class="subject-card">
+                    <div class="subject-icon">🐍</div>
+                    <h3>Python</h3>
+                    <p>Универсальный язык программирования для создания игр, приложений и ботов. Простой старт и безграничные возможности.</p>
+                    <button class="details-button" onclick="openModal('python')">Подробнее о курсе</button>
+                </div>
+    
+                <div class="subject-card">
+                    <div class="subject-icon">🎮</div>
+                    <h3>Roblox Studio</h3>
+                    <p>Создание собственных игр и миров в популярной платформе. Программирование на Lua и дизайн игровых уровней.</p>
+                    <button class="details-button" onclick="openModal('roblox')">Подробнее о курсе</button>
+                </div>
+    
+                <div class="subject-card">
+                    <div class="subject-icon">🎨</div>
+                    <h3>Blender</h3>
+                    <p>Профессиональное 3D-моделирование для создания персонажей, объектов и сцен для игр и анимации.</p>
+                    <button class="details-button" onclick="openModal('blender')">Подробнее о курсе</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Модальные окна -->
+    <!-- Модальные окна -->
+    <div id="modal-python" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('python')">&times;</span>
+            <h2>🐍 Python</h2>
+            <div class="course-description">
+                <p>Python — один из самых популярных языков программирования в мире. Его простой синтаксис делает обучение комфортным, а мощные возможности открывают путь к серьёзным проектам.</p>
+                
+                <h4>Что можно создавать на Python:</h4>
+                <ul>
+                    <li>Игры с графикой и анимацией</li>
+                    <li>Telegram-боты для автоматизации задач</li>
+                    <li>Веб-сайты и приложения</li>
+                    <li>Программы для обработки данных</li>
+                    <li>Инструменты для работы с файлами и API</li>
+                </ul>
+
+                <p>Python используется в крупных компаниях: Google, Instagram, Spotify, NASA. Это универсальный инструмент для решения самых разных задач.</p>
+
+                <p class="age-recommendation">👶 Рекомендуемый возраст: 10-16 лет</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-roblox" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('roblox')">&times;</span>
+            <h2>🎮 Roblox Studio</h2>
+            <div class="course-description">
+                <p>Roblox — платформа, где миллионы людей по всему миру играют и создают собственные миры. Roblox Studio — профессиональный инструмент для разработки игр любой сложности.</p>
+                
+                <h4>Что можно создавать в Roblox:</h4>
+                <ul>
+                    <li>3D-миры и игровые локации</li>
+                    <li>Игры с собственными механиками и правилами</li>
+                    <li>Многопользовательские проекты</li>
+                    <li>Интерактивные объекты и системы</li>
+                    <li>Скрипты на языке Lua для управления игрой</li>
+                </ul>
+
+                <p>Созданные игры можно публиковать, делиться с друзьями и даже зарабатывать на популярных проектах. Это реальный опыт игровой разработки.</p>
+
+                <p class="age-recommendation">👶 Рекомендуемый возраст: 8-14 лет</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-blender" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('blender')">&times;</span>
+            <h2>🎨 Blender</h2>
+            <div class="course-description">
+                <p>Blender — профессиональная программа для 3D-моделирования, которую используют в киноиндустрии, игровой разработке и дизайне. Это полноценный инструмент для создания трёхмерной графики.</p>
+                
+                <h4>Что можно создавать в Blender:</h4>
+                <ul>
+                    <li>3D-модели персонажей и объектов</li>
+                    <li>Игровые ассеты для Unity, Unreal Engine, Roblox</li>
+                    <li>Анимированные сцены и ролики</li>
+                    <li>Архитектурные визуализации</li>
+                    <li>Текстуры и материалы</li>
+                </ul>
+
+                <p>Blender — бесплатный и мощный инструмент с огромным комьюнити. Навыки 3D-моделирования востребованы в играх, анимации, дизайне и VR.</p>
+
+                <p class="age-recommendation">👶 Рекомендуемый возраст: 10-16 лет</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MESSAGE TO PARENTS -->
+    <section class="message-to-parents">
+        <div class="container">
+            <div class="message-content">
+                <p>Я не готовлю программистов «через силу». Моя задача — чтобы ребёнок полюбил думать, создавать и не боялся технологий.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact">
+        <div class="container">
+            <h2 class="section-title">Связаться со мной</h2>
+            <div class="contact-content">
+                <p style="font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 20px;">
+                    Готов ответить на все вопросы и подобрать программу для вашего ребёнка
+                </p>
+
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-text">
+                            <h3>Telegram</h3>
+                            <a href="https://t.me/yourusername" target="_blank">@yourusername</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">💬</div>
+                        <div class="contact-text">
+                            <h3>WhatsApp</h3>
+                            <a href="https://wa.me/77001234567" target="_blank">+7 700 123 45 67</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-text">
+                            <h3>Локация</h3>
+                            <p style="margin: 0; color: var(--text-secondary);">Караганда, Казахстан</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Денис Александрович — Преподаватель программирования</p>
+        </div>
+    </footer>
+
+    <script>
+        const text = "Индивидуальные занятия по Python, Roblox Studio и 3D-моделированию";
+        const typingElement = document.getElementById('typing-text');
+        let index = 0;
+        
+        function typeText() {
+            if (index < text.length) {
+                typingElement.textContent += text.charAt(index);
+                index++;
+                setTimeout(typeText, 50);
+            }
+        }
+        
+        setTimeout(typeText, 500);
+    </script>
+    <script>
+        function openModal(course) {
+            document.getElementById('modal-' + course).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal(course) {
+            document.getElementById('modal-' + course).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Закрытие при клике вне модалки
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+    
+</body>
+</html>
