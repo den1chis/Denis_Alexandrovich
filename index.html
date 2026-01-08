@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-primary: #FFF8F0;
@@ -95,10 +95,10 @@
 
         .floating-icon {
             position: absolute;
-            opacity: 0.2;  /* Увеличил с 0.08 до 0.15 */
+            opacity: 0.2;
             animation: float 25s infinite ease-in-out;
-            filter: blur(0px);  /* Убрал blur */
-            width: 40px;  /* Задайте размер */
+            filter: blur(0px);
+            width: 40px;
             height: 40px;
             object-fit: contain;
         }
@@ -203,7 +203,6 @@
             width: 100%;
         }
 
-        /* Мобильная обёртка для текста и фото */
         .hero-mobile-wrapper {
             display: flex;
             align-items: flex-start;
@@ -213,12 +212,11 @@
 
         .hero-text-content {
             flex: 1;
-            
         }
 
         .hero-name {
-            font-size: clamp(1.5rem, 5vw, 2rem);
-            font-weight: 600;
+            font-size: 2.5rem;
+            font-weight: bold;
             color: var(--text-primary);
             margin-top: 20px;
             text-align: center;
@@ -276,7 +274,7 @@
 
         .window-body {
             padding: 20px;
-            font-family: 'Courier New', monospace;
+            font-family: 'Roboto Mono', 'Consolas', 'Monaco', monospace;
             color: #ffffff;
             font-size: 1rem;
         }
@@ -317,7 +315,6 @@
             text-align: center;
         }
 
-
         @keyframes pulse {
             0%, 100% {
                 transform: scale(1);
@@ -350,7 +347,7 @@
         .hero-image {
             position: relative;
             animation: slideInRight 0.8s ease-out;
-            display: none; /* Скрываем на мобилке */
+            display: none;
         }
 
         .hero-photo {
@@ -381,7 +378,6 @@
             box-shadow: 0 10px 40px var(--shadow-hover);
         }
 
-        /* Мобильная обертка для фото */
         .hero-photo-wrapper-mobile {
             display: flex;
             flex-direction: column;
@@ -390,8 +386,8 @@
         }
 
         .hero-name-mobile {
-            font-size: 0.85rem;
-            font-weight: 600;
+            font-size: 1.3rem;
+            font-weight: bold;
             color: var(--text-primary);
             text-align: center;
             margin: 0;
@@ -399,7 +395,6 @@
             display: block;
         }
 
-        /* Мобильное фото - кругляш */
         .hero-photo-mobile {
             width: 140px;
             height: 140px;
@@ -430,6 +425,7 @@
             display: block;
             transform: scale(1.4);
         }
+
         .photo-placeholder-mobile {
             width: 120px;
             height: 120px;
@@ -442,7 +438,6 @@
             font-size: 3rem;
             flex-shrink: 0;
             box-shadow: 0 5px 20px var(--shadow);
-        
             font-size: 1.2rem;
             text-align: center;
             padding: 20px;
@@ -586,7 +581,6 @@
         }
 
         /* SUBJECTS */
-        /* SUBJECTS */
         .subjects {
             background: var(--bg-secondary);
         }
@@ -686,8 +680,6 @@
             max-height: 80vh;
             overflow-y: auto;
         }
-
-        
 
         .close {
             position: sticky;
@@ -951,18 +943,18 @@
                 max-width: 800px;
                 display: flex;
                 flex-direction: column;
-                align-items: center;  /* ДОБАВЬТЕ */
+                align-items: center;
             }
 
             .hero-subtitle {
                 text-align: center;
-                max-width: 600px;  /* ДОБАВЬТЕ */
+                max-width: 600px;
             }
 
             .result-badge {
                 text-align: center;
-                margin-left: auto;  /* ДОБАВЬТЕ */
-                margin-right: auto;  /* ДОБАВЬТЕ */
+                margin-left: auto;
+                margin-right: auto;
             }
 
             .cta-button {
@@ -1104,8 +1096,6 @@
                 left: 15px;
             }
 
-
-
             .result-badge {
                 font-size: 0.95rem;
                 padding: 12px 20px;
@@ -1122,6 +1112,164 @@
             }
         }
 
+        .age-info {
+            text-align: center;
+            color: var(--accent-black);
+            font-size: 1.1rem;
+            margin: 10px 0 10px 0;
+            font-weight: bold;
+        }
+
+        .whatsapp-widget {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            padding: 15px 20px;
+        }
+
+        .whatsapp-widget .contact-icon {
+            background: rgba(255, 255, 255, 0.2);
+            width: 50px;
+            height: 50px;
+        }
+
+        .whatsapp-widget h3 {
+            font-size: 1rem;
+            margin-bottom: 3px;
+        }
+
+        .whatsapp-widget a {
+            font-size: 0.95rem;
+        }
+
+        .location-small {
+            font-size: 0.85rem;
+        }
+
+        .location-small {
+            margin: 5px 0 0 0;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .whatsapp-badge {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: var(--bg-secondary);
+            padding: 20px 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px var(--shadow);
+            transition: all 0.3s ease;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .whatsapp-badge:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px var(--shadow-hover);
+        }
+
+        .whatsapp-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .whatsapp-info {
+            flex: 1;
+            text-align: left;
+        }
+
+        .whatsapp-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 3px;
+            color: var(--text-primary);
+        }
+
+        .whatsapp-info p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .whatsapp-button {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 15px rgba(37, 211, 102, 0.3);
+            flex-shrink: 0;
+        }
+
+        .whatsapp-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.5);
+        }
+
+        @media (max-width: 767px) {
+            .whatsapp-badge {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+                padding: 25px 20px;
+                max-width: 100%;
+                width: 100%;
+            }
+
+            .whatsapp-info {
+                text-align: center;
+            }
+
+            .whatsapp-button {
+                width: 100%;
+                padding: 15px 40px;
+            }
+
+            .whatsapp-icon {
+                width: 70px;
+                height: 70px;
+            }
+        }
+
+        /* SCROLL ANIMATIONS */
+        section:not(.hero) {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        .about-card,
+        .step-card,
+        .subject-card {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .about-card.visible,
+        .step-card.visible,
+        .subject-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
     </style>
 </head>
 <body>
@@ -1152,10 +1300,12 @@
                             <div class="mobile-photo-circle">
                                 <img src="photo_me1-removebg-preview.png" alt="Денис Александрович">
                             </div>
-                            <p class="hero-name-mobile">Денис Александрович</p>
+                            <p class="hero-name-mobile">Денис</p>
                         </div>
                     </div>
                     
+                    
+
                     <div class="code-window">
                         <div class="window-header">
                             <span class="dot red"></span>
@@ -1169,14 +1319,18 @@
                             <span class="cursor">|</span>
                         </div>
                     </div>
+                    
+                    <p class="age-info">Работаю с детьми от 8 до 15 лет</p>
+                    
                     <div class="cta-wrapper">
                         <div class="result-badge">
                             🎮 Первый проект ребенка уже через 10 уроков
                         </div>
                         
-                        <a href="https://t.me/yourusername" class="cta-button">Бесплатная консультация</a>
+                        <a href="https://wa.me/77006746018" class="cta-button">Бесплатная консультация</a>
                     </div>
                 </div>
+                
 
                 <div class="hero-image">
                     <div class="photo-placeholder">
@@ -1299,7 +1453,7 @@
 
                 <p>Python используется в крупных компаниях: Google, Instagram, Spotify, NASA. Это универсальный инструмент для решения самых разных задач.</p>
 
-                <p class="age-recommendation">👶 Рекомендуемый возраст: 10-16 лет</p>
+                
             </div>
         </div>
     </div>
@@ -1322,7 +1476,7 @@
 
                 <p>Созданные игры можно публиковать, делиться с друзьями и даже зарабатывать на популярных проектах. Это реальный опыт игровой разработки.</p>
 
-                <p class="age-recommendation">👶 Рекомендуемый возраст: 8-14 лет</p>
+                
             </div>
         </div>
     </div>
@@ -1345,7 +1499,7 @@
 
                 <p>Blender — бесплатный и мощный инструмент с огромным комьюнити. Навыки 3D-моделирования востребованы в играх, анимации, дизайне и VR.</p>
 
-                <p class="age-recommendation">👶 Рекомендуемый возраст: 10-16 лет</p>
+                
             </div>
         </div>
     </div>
@@ -1369,29 +1523,20 @@
                 </p>
 
                 <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="contact-icon">📱</div>
-                        <div class="contact-text">
-                            <h3>Telegram</h3>
-                            <a href="https://t.me/yourusername" target="_blank">@yourusername</a>
-                        </div>
-                    </div>
 
-                    <div class="contact-item">
-                        <div class="contact-icon">💬</div>
-                        <div class="contact-text">
+                    <div class="whatsapp-badge">
+                        <div class="whatsapp-icon">
+                            <svg width="35" height="35" viewBox="0 0 32 32" fill="white">
+                                <path d="M16 0C7.164 0 0 7.163 0 16c0 2.824.736 5.487 2.026 7.792L.027 31.82l8.207-2.016C10.513 31.264 13.176 32 16 32c8.836 0 16-7.164 16-16S24.836 0 16 0zm8.124 22.713c-.349.985-2.046 1.81-2.826 1.922-.746.106-1.704.15-2.75-.173-.635-.195-1.45-.454-2.49-.89-4.374-1.835-7.226-6.265-7.446-6.552-.22-.287-1.798-2.407-1.798-4.593 0-2.186 1.135-3.26 1.54-3.704.403-.444.882-.555 1.177-.555.295 0 .59.003.849.016.272.013.635-.103.992.758.368.883 1.254 3.078 1.363 3.302.11.224.184.485.037.772-.147.287-.22.466-.44.717-.22.25-.461.56-.66.752-.22.214-.45.445-.193.873.257.428 1.144 1.892 2.458 3.064 1.69 1.51 3.115 1.978 3.555 2.202.44.224.696.186.952-.11.256-.298.11-.697.773-1.618.294-.408.663-.326 1.056-.193.394.133 2.495 1.178 2.92 1.392.427.214.71.318.813.498.103.18.103 1.037-.246 2.022z"/>
+                            </svg>
+                        </div>
+                        <div class="whatsapp-info">
                             <h3>WhatsApp</h3>
-                            <a href="https://wa.me/77001234567" target="_blank">+7 700 123 45 67</a>
+                            <p>+7 700 123 45 67</p>
                         </div>
+                        <a href="https://wa.me/77001234567" target="_blank" class="whatsapp-button">Написать</a>
                     </div>
 
-                    <div class="contact-item">
-                        <div class="contact-icon">📍</div>
-                        <div class="contact-text">
-                            <h3>Локация</h3>
-                            <p style="margin: 0; color: var(--text-secondary);">Караганда, Казахстан</p>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
@@ -1436,6 +1581,34 @@
                 event.target.style.display = 'none';
                 document.body.style.overflow = 'auto';
             }
+        }
+    </script>
+
+    <script>
+
+        if (window.innerWidth <= 767) {
+            const observerOptions = {
+                threshold: 0.15,
+                rootMargin: '0px 0px -100px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            // Наблюдаем за секциями
+            document.querySelectorAll('section:not(.hero)').forEach(section => {
+                observer.observe(section);
+            });
+
+            // Наблюдаем за карточками
+            document.querySelectorAll('.about-card, .step-card, .subject-card').forEach(card => {
+                observer.observe(card);
+            });
         }
     </script>
     
